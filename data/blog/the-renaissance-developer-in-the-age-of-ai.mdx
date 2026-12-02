@@ -1,0 +1,95 @@
+---
+title: 'The Renaissance Developer in the Age of AI'
+date: '2026-12-02'
+tags: ['AI', 'software-engineering', 'learning']
+draft: false
+summary: 'AI can write code faster. The harder work is knowing what to build, understanding the system, and taking responsibility for the result.'
+authors: ['default']
+---
+
+## In brief
+
+AI can generate code quickly, but developers still need to decide what to build and take responsibility for the result. The habits in this post help us do that:
+
+- [Stay curious](#curiosity-is-a-practice): experiment with real problems and share what you learn.
+- [Think in systems](#think-in-systems-not-files): trace how changes affect services, data, and people.
+- [Communicate clearly](#make-the-problem-clear-before-asking-for-a-solution): define the outcome, constraints, and design before implementation.
+- [Own the result](#own-the-result): understand, review, and verify the work, including AI-generated code.
+- [Learn beyond your specialty](#learn-the-world-around-the-code): connect technical decisions to customers, business needs, and other disciplines.
+- [Keep feedback close](#keep-feedback-close-to-the-work): test small changes, listen to users, and learn from results.
+- [Practice as a team](#make-it-a-team-habit): make space for experiments, shared reviews, and learning together.
+
+A few lines of a prompt can now produce a feature that once took hours to write. That feels like a big change because it is. But the code is only one part of the work.
+
+In [“The Dawn of the Renaissance Developer”](https://thekernel.news/articles/dawn-of-the-renaissance-developer/), Amazon CTO Werner Vogels argues that AI is changing the developer's role rather than making it disappear. Compilers raised the level of abstraction. Cloud automation made infrastructure easier to access. In his telling, each change opened the door to more software and new kinds of engineering work.
+
+History is an encouraging analogy, not a guarantee that every job or team will be unaffected. What resonates with me is the question underneath it: **when generating code becomes cheaper, what should we get better at?**
+
+Vogels calls for developers who combine curiosity, systems thinking, clear communication, ownership, and knowledge beyond their immediate specialty. Here is how I think those ideas translate into daily work.
+
+## Curiosity is a practice
+
+A familiar stack can make us productive, but it can also make us stop asking whether there is a better way. Curiosity means trying things with enough intention to learn from them.
+
+Pick a real problem, make a small experiment, and compare the result with what you already do. Try an AI tool on a bug you understand, for example. Did it find the cause? Did it suggest a convincing fix that missed an edge case? How much time did checking its answer take?
+
+Share the failures as well as the wins. A short note about a failed experiment can save the next person hours. The point is not to chase every new tool. It is to keep our understanding moving as the tools change.
+
+## Think in systems, not files
+
+A change can look safe inside one pull request and still cause trouble elsewhere. A new retry may increase load on a struggling service. A schema change may break a downstream report. A faster query may cost more to run or return data with different freshness guarantees.
+
+Before changing something, trace the path around it: who produces the data, who consumes it, what happens when it is late or wrong, and who gets called when it fails. Systems include people and operational routines as well as services and databases.
+
+Imagine an AI assistant proposes retrying a failed data pipeline every minute. That might reduce recovery time for a temporary error. It might also repeatedly call a rate-limited API, create duplicate records, or wake up an on-call engineer without giving them useful context. The right design depends on the whole path, not just the failed task.
+
+## Make the problem clear before asking for a solution
+
+Natural language leaves room for interpretation. “Make the pipeline faster” could mean a shorter end-to-end delay, lower compute time, or fresher data for a particular customer. Those are different problems.
+
+Before asking a person or an AI assistant to implement a change, write down:
+
+- **The outcome:** Who needs what, and why?
+- **The constraints:** What must remain true about cost, security, reliability, and compatibility?
+- **The design:** What approach will we try, and what alternatives did we consider?
+- **The work:** What are the small steps and how will we verify each one?
+- **The unknowns:** Which assumptions need a person or an experiment to answer?
+
+The amount of detail should fit the risk. A small fix may need a few sentences; a migration may need a design review. A spec is also a conversation: update it when you learn that the original problem was different from what you thought.
+
+## Own the result
+
+AI can suggest a solution with great confidence and still be wrong. A passing test suite helps, but it only checks what the tests cover. The person shipping the change is responsible for understanding its behavior and its consequences.
+
+I like a simple rule: **if I cannot explain the important parts of a change, I am not ready to ship it.** That includes the failure path, not just the happy path. I should be able to explain why the approach fits, what protects sensitive data, what the tests prove, and how we would notice and recover from a problem.
+
+Review AI-generated code with the same care as any other contribution. Ask it to explain its choices or suggest edge cases, then check those claims against the code and evidence. When the stakes are high, involve another person. Ownership is not about doing everything alone; it is about making sure the work receives the attention it needs.
+
+## Learn the world around the code
+
+Technical depth still matters. It gives us the ability to reason about difficult problems and spot answers that only sound right. But depth becomes more useful when it connects to the customer, the business, and adjacent disciplines.
+
+A data engineer who understands how a report informs a decision can ask whether data freshness matters more than query speed. An application developer who understands support workflows can design an error message that helps someone recover. An engineer who knows the cost model can see when an elegant architecture is too expensive for its purpose.
+
+Being a polymath does not mean becoming an expert at everything. It means being willing to cross the boundary of your role, ask basic questions, and learn enough to make better decisions with other specialists.
+
+## Keep feedback close to the work
+
+Fast generation can create the illusion of fast progress. The useful measure is whether the change solves the right problem and continues to work for the people who depend on it.
+
+Start with a small slice. Test it against realistic inputs and failure cases. Ask a user or teammate to try it. Once it is running, look at the signals that matter: errors, latency, costs, data quality, or support requests. Then use that feedback to adjust the next step.
+
+This also protects learning. If AI does every hard part and we never inspect the result, we may ship faster today while losing the ability to judge tomorrow's output. Use the assistant to explore and explain, but make time to reason through the parts that matter.
+
+## Make it a team habit
+
+These ideas become more useful when a team practices them together. We can make room for small experiments, review the reasoning behind a change, invite people from adjacent roles into design discussions, and share what happened after a release. We can reward the person who finds a risky assumption early, not only the person who produces the most code.
+
+For the next piece of work, I want to start with a few questions: What problem are we solving? Who is affected if we get it wrong? What does the assistant need to know? How will we verify the result? And what did we learn that the next person can use?
+
+AI gives us a powerful way to move from an idea to a candidate solution. Curiosity, judgment, and ownership help us decide which ideas deserve to become real.
+
+## Further reading
+
+- Werner Vogels, [“The Dawn of the Renaissance Developer”](https://thekernel.news/articles/dawn-of-the-renaissance-developer/).
+- Werner Vogels, [“Tech predictions for 2026 and beyond”](https://www.allthingsdistributed.com/2025/11/tech-predictions-for-2026-and-beyond.html), including the original renaissance developer section.
