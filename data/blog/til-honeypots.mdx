@@ -1,0 +1,44 @@
+---
+title: 'TIL: A Honeypot Can Return 200 OK Too'
+date: '2026-12-22'
+tags: ['TIL', 'security']
+draft: false
+summary: 'I asked my Pi harness to check a URL from a group chat. It came back with 200 OK. What would someone watching the server see?'
+authors: ['default']
+---
+
+Last night, a friend dropped what looked like a leaked `.env` file into our Meta group chat. The message claimed it exposed internal services at a bank and a mobile wallet provider.
+
+The addresses shared in the chat were `vietcombank.com.vn/.env` and `merchant.momo.com/.env`.
+
+The first thing I saw was the warning at the top.
+
+```text
+# INTERNAL SERVICE CREDENTIALS - DO NOT COMMIT
+```
+
+Underneath it, everything was neatly organized. Database, Redis, payment gateway, billing, even the feature flags. Want to log in to the ops console? The username and password were right below the URL.
+
+I asked my Pi harness to send a request to one of the URLs.
+
+`200 OK`
+
+_Wow. I can actually reach it._
+
+A little later, someone in the group pointed out how easy this was. We’d been handed the addresses of supposedly internal APIs, along with the keys to use them, all in one message.
+
+That’s when I wondered if I’d just visited a **honeypot**.
+
+## What would the other side see?
+
+A [honeypot](https://csrc.nist.gov/glossary/term/honeypot) is a decoy someone sets up to attract attention. Imagine I run a payments service and put up a second, fake ops console. Nobody on my team uses it. If a request shows up in its logs, I’m curious where it came from.
+
+From my side of the screen, I’d seen a successful request. From the other side, **my request could have been the very thing someone was waiting for.**
+
+You can do this with a single API key, too. For example, [Thinkst’s AWS Canarytoken](https://docs.canarytokens.org/guide/aws-keys-token.html) looks like a set of cloud credentials. If someone uses those credentials to make an AWS API call, the person who planted them gets an alert.
+
+I still don’t know what was behind that URL. A [`200 OK`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/200) tells me the server considered my request successful. A login page could give me that response. So could a decoy. The status alone couldn’t tell me whether any password worked or whether either company had leaked anything.
+
+Next time a file like that lands in the chat, I’ll skip the request, keep the credentials out of circulation, and report it privately to the security team.
+
+The funny thing is, I already knew what `200 OK` meant. It just took me a few minutes to realize how much of the story I’d filled in myself.
